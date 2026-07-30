@@ -1,4 +1,4 @@
-# Skillarium Academy — Final (before approval)
+﻿# Skillarium Academy — Final (before approval)
 
 Static website for **Skillarium Academy of Advanced Studies** (Thrissur, Kerala).
 
@@ -20,8 +20,14 @@ Then visit: http://127.0.0.1:5500/index.html
 ## Contact
 
 - Phone: +91 80868 69670  
-- Email: hi@skillarium.org  
-- Address: 166/3, Unity Building, Unity Lane, Kuriachira P.O, Anchery, Thrissur, Kerala - 680006  
+- Email: Skillarium.academy@gmail.com  
+- Address:
+  Skillarium Academy of Advanced Studies LLP™
+  166/3, Unity Building
+  Unity Lane
+  Kuriachira P.O.
+  Anchery, Thrissur
+  Kerala – 680006, India
 
 ## Notes
 

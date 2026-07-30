@@ -136,9 +136,10 @@
 	max-width: 90%;
 }
 
+/* Title plate styling lives in skillarium_theme.css */
 .home .hero_slide_content h1 {
-	color: #ffffff !important;
-	text-shadow: 0 4px 28px rgba(0, 0, 0, 0.45) !important;
+	/* keep navy on white plate */
+	color: #0a2540 !important;
 }
 
 .home .hero_slide_content h1 span {

@@ -1,79 +1,78 @@
 /**
- * Skillarium colour system — matched to Stripe.com (stripe.com/in)
- *
- * Analysed from Stripe homepage (2025/2026 design):
- *   Canvas      #ffffff  pure white page body
- *   Surface     #f6f9fc  cool gray section bands
- *   Ink / Navy  #0a2540  headlines, dark bands, footer
- *   Slate       #425466  primary body copy
- *   Muted       #697386  secondary / meta text
- *   Border      #e6ebf1  hairline dividers & card edges
- *   Purple      #635bff  brand accent + primary CTAs
- *   Purple hover#7a73ff  interactive hover
- *   Purple deep #4b45c6  pressed / active
- *   Cyan        #00d4ff  secondary spark (Stripe gradient wave)
- *   Teal        #00d4aa  soft success / spark alt
- *
- * Shadows follow Stripe card elevation (cool navy-tinted).
- * Load this FIRST, then skillarium_theme.css
+ * Skillarium — Stripe reference palette
+ * From client Stripe screenshots:
+ *   - White canvas, navy ink, purple CTAs
+ *   - Soft lavender/mist section washes
+ *   - Pastel particle card grounds (pink / purple / blue)
+ *   - Cool hairline borders, soft elevation
  */
 
 :root {
-	/* Core surfaces */
+	/* Surfaces */
 	--sk-white: #ffffff;
 	--sk-canvas: #ffffff;
 	--sk-surface: #f6f9fc;
 	--sk-surface-2: #eef2f7;
-	--sk-surface-3: #e3e8ef;
+	--sk-surface-3: #e8ecf4;
+	--sk-lavender: #f5f3ff;
+	--sk-lavender-2: #eeeaff;
+	--sk-mint: #e8faf6;
+	--sk-blush: #fff5f9;
+	--sk-sky: #f0f7ff;
 
-	/* Ink / text */
+	/* Ink (Stripe) */
 	--sk-navy: #0a2540;
-	--sk-navy-deep: #071525;
-	--sk-navy-mid: #0b1b33;
+	--sk-navy-deep: #0a2540;
+	--sk-navy-mid: #1a3655;
 	--sk-ink: #0a2540;
 	--sk-slate: #425466;
 	--sk-muted: #697386;
 	--sk-faint: #8898aa;
 
+	/* Soft bands */
+	--sk-band: #f5f3ff;
+	--sk-band-2: #eef2ff;
+	--sk-band-deep: #e8e4ff;
+
 	/* Lines */
 	--sk-border: #e6ebf1;
 	--sk-border-strong: #d6dce5;
 
-	/* Brand accent — sampled from stripe.com/in CTAs (~#533afd / classic #635bff) */
+	/* Brand purple (Stripe CTA) */
 	--sk-purple: #635bff;
-	--sk-purple-cta: #533afd;
+	--sk-purple-cta: #635bff;
 	--sk-purple-hover: #7a73ff;
-	--sk-purple-deep: #4b45c6;
-	--sk-purple-soft: #8b85ff;
+	--sk-purple-deep: #524bdb;
+	--sk-purple-soft: #a5a0ff;
 	--sk-purple-tint: rgba(99, 91, 255, 0.08);
 	--sk-purple-tint-2: rgba(99, 91, 255, 0.14);
 	--sk-purple-tint-3: rgba(99, 91, 255, 0.22);
 
-	/* Secondary accents (Stripe wave / mesh) */
+	/* Accents */
 	--sk-cyan: #00d4ff;
 	--sk-teal: #00d4aa;
 	--sk-cyan-tint: rgba(0, 212, 255, 0.12);
+	--sk-pink: #ff5ca8;
+	--sk-pink-tint: rgba(255, 92, 168, 0.1);
+	--sk-orange: #ff8a1f;
 
-	/* Elevation (Stripe-style cool shadows) */
-	--sk-glow: rgba(99, 91, 255, 0.28);
-	--sk-shadow: rgba(50, 50, 93, 0.08);
-	--sk-shadow-md: rgba(50, 50, 93, 0.12);
-	--sk-shadow-lg: rgba(50, 50, 93, 0.18);
-	--sk-shadow-navy: rgba(10, 37, 64, 0.1);
+	/* Shadows — Stripe cool elevation */
+	--sk-glow: rgba(99, 91, 255, 0.22);
+	--sk-shadow: rgba(50, 50, 93, 0.06);
+	--sk-shadow-md: rgba(50, 50, 93, 0.1);
+	--sk-shadow-lg: rgba(50, 50, 93, 0.14);
+	--sk-shadow-navy: rgba(50, 50, 93, 0.08);
 
-	/* Radius — Stripe uses generous, soft corners */
-	--sk-radius-sm: 6px;
-	--sk-radius: 10px;
-	--sk-radius-md: 14px;
-	--sk-radius-lg: 18px;
+	/* Radius — generous like Stripe cards */
+	--sk-radius-sm: 8px;
+	--sk-radius: 12px;
+	--sk-radius-md: 16px;
+	--sk-radius-lg: 20px;
 	--sk-radius-xl: 24px;
 	--sk-radius-pill: 999px;
 
-	/* Motion */
 	--sk-ease: cubic-bezier(0.22, 1, 0.36, 1);
 	--sk-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-
-	/* Typography weight helpers */
 	--sk-tracking-tight: -0.02em;
 	--sk-tracking-head: -0.03em;
 }

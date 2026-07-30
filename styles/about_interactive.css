@@ -210,17 +210,21 @@
 	margin: 0 !important;
 }
 
-/* ========== Vision & Mission SPOTLIGHT (high contrast + motion) ========== */
+/* ========== Vision & Mission SPOTLIGHT — pastel Stripe (no dark) ========== */
 .about-vm-spotlight {
 	position: relative;
 	margin: 56px 0 88px !important;
 	padding: 56px 32px 52px !important;
 	border-radius: 32px;
 	overflow: hidden;
-	background: linear-gradient(145deg, #071525 0%, #0a2540 40%, #1b1464 78%, #2a1f8a 100%);
+	background:
+		radial-gradient(900px 420px at 10% 0%, rgba(99, 91, 255, 0.16), transparent 55%),
+		radial-gradient(700px 380px at 95% 100%, rgba(0, 212, 255, 0.12), transparent 50%),
+		linear-gradient(155deg, #f6f9fc 0%, #f0f0ff 45%, #eef8ff 100%);
+	border: 1px solid #e6ebf1;
 	box-shadow:
-		0 40px 80px -20px rgba(10, 37, 64, 0.55),
-		0 0 0 1px rgba(255, 255, 255, 0.08) inset;
+		0 30px 60px -20px rgba(50, 50, 93, 0.12),
+		0 0 0 1px rgba(255, 255, 255, 0.8) inset;
 	isolation: isolate;
 }
 
@@ -324,9 +328,9 @@
 	gap: 10px;
 	padding: 8px 16px;
 	border-radius: 999px;
-	background: rgba(255, 255, 255, 0.12);
-	border: 1px solid rgba(255, 255, 255, 0.25);
-	color: #e8e6ff !important;
+	background: rgba(99, 91, 255, 0.1);
+	border: 1px solid rgba(99, 91, 255, 0.2);
+	color: #635bff !important;
 	font-size: 13px !important;
 	font-weight: 700 !important;
 	letter-spacing: 0.1em;
@@ -347,20 +351,20 @@
 	align-items: baseline;
 	justify-content: center;
 	gap: 10px 14px;
-	color: #ffffff !important;
+	color: #0a2540 !important;
 	font-size: clamp(32px, 5vw, 48px) !important;
 	font-weight: 800 !important;
 	letter-spacing: -0.03em !important;
 	margin: 18px 0 14px !important;
 	line-height: 1.1 !important;
-	text-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+	text-shadow: none;
 }
 .about-vm-title-line {
 	display: inline-block;
-	color: #fff !important;
+	color: #0a2540 !important;
 }
 .about-vm-title-and {
-	color: rgba(255, 255, 255, 0.45) !important;
+	color: #8898aa !important;
 	font-weight: 600 !important;
 }
 .about-vm-title-grad {
@@ -378,23 +382,26 @@
 }
 
 .about-vm-hook {
-	color: #ffffff !important;
+	color: #425466 !important;
 	font-size: 18px !important;
 	font-weight: 500 !important;
 	line-height: 1.55 !important;
 	max-width: 620px;
 	margin: 0 auto 32px !important;
-	text-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+	text-shadow: none;
 }
 .about-vm-hook strong {
-	color: #ffffff !important;
+	color: #0a2540 !important;
 	font-weight: 800 !important;
 }
 
-/* Beat global theme p { slate } on this line */
+/* Beat global theme p overrides */
 .about-vm-spotlight .about-vm-hook,
 .about-vm-spotlight p.about-vm-hook {
-	color: #ffffff !important;
+	color: #425466 !important;
+}
+.about-vm-spotlight .about-vm-hook strong {
+	color: #0a2540 !important;
 }
 
 .about-vm-grid {
@@ -488,8 +495,8 @@
 	transition: transform 0.3s ease;
 }
 .about-vm-icon-alt {
-	background: linear-gradient(145deg, #0a2540, #1b3a5c);
-	box-shadow: 0 10px 24px rgba(10, 37, 64, 0.35);
+	background: linear-gradient(145deg, #7a73ff, #a5a0ff);
+	box-shadow: 0 10px 24px rgba(99, 91, 255, 0.25);
 }
 
 .about-vm-card h3 {
@@ -590,14 +597,14 @@
 	padding: 14px 24px;
 	border-radius: 999px;
 	text-decoration: none !important;
-	box-shadow: 0 10px 28px rgba(99, 91, 255, 0.45);
+	box-shadow: 0 10px 28px rgba(99, 91, 255, 0.28);
 	transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
 }
 .about-vm-cta:hover {
 	transform: translateY(-3px) scale(1.03);
 	background: #7a73ff;
 	color: #fff !important;
-	box-shadow: 0 14px 36px rgba(99, 91, 255, 0.55);
+	box-shadow: 0 14px 36px rgba(99, 91, 255, 0.35);
 }
 .about-vm-cta i {
 	font-size: 12px;
@@ -608,15 +615,15 @@
 }
 
 .about-vm-cta-ghost {
-	background: rgba(255, 255, 255, 0.12);
-	color: #ffffff !important;
-	border: 2px solid rgba(255, 255, 255, 0.55);
-	box-shadow: none;
-}
-.about-vm-cta-ghost:hover {
 	background: #ffffff;
 	color: #0a2540 !important;
-	border-color: #fff;
+	border: 1.5px solid #e6ebf1;
+	box-shadow: 0 4px 14px rgba(50, 50, 93, 0.06);
+}
+.about-vm-cta-ghost:hover {
+	background: #f0f0ff;
+	color: #635bff !important;
+	border-color: #c8c4ff;
 }
 
 @media (max-width: 900px) {
@@ -852,13 +859,16 @@
 	width: var(--p, 80%);
 }
 
-/* Promise band */
+/* Promise band — soft pastel (Stripe light) */
 .about-promise {
-	background: linear-gradient(135deg, var(--sk-navy) 0%, #132f52 55%, #1a1a4a 100%);
+	background:
+		radial-gradient(800px 360px at 15% 0%, rgba(99, 91, 255, 0.12), transparent 55%),
+		linear-gradient(155deg, #f0f0ff 0%, #f6f9fc 50%, #eef8ff 100%);
 	padding: 64px 0;
 	margin-top: 10px;
 	position: relative;
 	overflow: hidden;
+	border-top: 1px solid #e6ebf1;
 }
 
 .about-promise::before {
@@ -866,8 +876,8 @@
 	position: absolute;
 	inset: -20%;
 	background:
-		radial-gradient(closest-side, rgba(99, 91, 255, 0.35), transparent 70%) 20% 30% / 40% 40% no-repeat,
-		radial-gradient(closest-side, rgba(0, 212, 170, 0.18), transparent 70%) 80% 70% / 45% 45% no-repeat;
+		radial-gradient(closest-side, rgba(99, 91, 255, 0.14), transparent 70%) 20% 30% / 40% 40% no-repeat,
+		radial-gradient(closest-side, rgba(0, 212, 255, 0.1), transparent 70%) 80% 70% / 45% 45% no-repeat;
 	animation: aboutGlow 10s ease-in-out infinite alternate;
 	pointer-events: none;
 }
@@ -887,14 +897,14 @@
 }
 
 .about-promise h2 {
-	color: #fff !important;
+	color: #0a2540 !important;
 	font-size: 32px;
 	font-weight: 700;
 	margin-bottom: 12px;
 }
 
 .about-promise p {
-	color: rgba(255, 255, 255, 0.88) !important;
+	color: #425466 !important;
 	font-size: 17px;
 	line-height: 1.75;
 	max-width: 720px;

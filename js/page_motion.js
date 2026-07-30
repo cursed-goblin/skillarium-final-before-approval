@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Scroll reveal + small UI helpers for secondary pages
  */
 (function () {
@@ -43,7 +43,7 @@
 			var body = encodeURIComponent(
 				"Name: " + name + "\nEmail: " + email + "\n\n" + message
 			);
-			window.location.href = "mailto:hi@skillarium.org?subject=" + subject + "&body=" + body;
+			window.location.href = "mailto:Skillarium.academy@gmail.com?subject=" + subject + "&body=" + body;
 		});
 	}
 
