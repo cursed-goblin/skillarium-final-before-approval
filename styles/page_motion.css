@@ -1,0 +1,86 @@
+/* Shared motion + lottie panels for courses, blog, contact, projects */
+
+.sk-page-hero-anim {
+	padding: 50px 0 20px;
+	background: var(--sk-surface);
+}
+
+.sk-lottie-round {
+	border-radius: 14px !important;
+	border: 1px solid var(--sk-border);
+	box-shadow:
+		0 13px 27px -5px rgba(50, 50, 93, 0.08),
+		0 8px 16px -8px rgba(0, 0, 0, 0.06);
+	overflow: hidden;
+}
+
+.sk-reveal {
+	opacity: 0;
+	transform: translateY(24px);
+	transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.sk-reveal.is-visible {
+	opacity: 1;
+	transform: none;
+}
+
+.sk-page-hero-anim .section_title h1 {
+	margin-bottom: 12px;
+}
+
+.sk-page-hero-anim p {
+	color: var(--sk-slate);
+	line-height: 1.7;
+	max-width: 560px;
+}
+
+/* Course cards hover lift */
+.cat-card .course-slide-card,
+.course-slide-card {
+	transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.cat-card:hover .course-slide-card,
+.course-slide-card:hover {
+	transform: translateY(-4px);
+	box-shadow:
+		0 30px 60px -12px rgba(50, 50, 93, 0.12),
+		0 18px 36px -18px rgba(0, 0, 0, 0.08);
+}
+
+.course-slide-card .sk-lottie-card {
+	border-bottom: 1px solid var(--sk-border);
+}
+
+/* Blog posts */
+.news_post.sk-reveal {
+	transition: opacity 0.5s ease, transform 0.5s ease, box-shadow 0.25s ease;
+}
+
+.news_post:hover {
+	box-shadow: 0 12px 32px rgba(10, 37, 64, 0.08);
+}
+
+/* Contact quick actions */
+.contact .button {
+	margin-bottom: 10px;
+}
+
+.sk-contact-lottie {
+	background: linear-gradient(160deg, #fff, var(--sk-surface-2)) !important;
+}
+
+@media (max-width: 991px) {
+	.sk-page-hero-anim {
+		padding: 30px 0 10px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.sk-reveal {
+		opacity: 1;
+		transform: none;
+		transition: none;
+	}
+}

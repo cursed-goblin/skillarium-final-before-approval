@@ -1,0 +1,163 @@
+/**
+ * Lightweight reactive layer (low RAM / low CPU)
+ * No continuous animations, no custom cursors, no 3D tilt.
+ * Pair with js/skillarium_reactive.js
+ */
+
+html {
+	scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+}
+
+/* Thin scroll progress — updated only on scroll (throttled in JS) */
+.sk-scroll-progress {
+	position: fixed;
+	top: 0;
+	left: 0;
+	height: 2px;
+	width: 0%;
+	z-index: 100000;
+	pointer-events: none;
+	background: #635bff;
+}
+
+/* Simple fade-up on scroll — one transition, no will-change storm */
+.sk-rx-reveal {
+	opacity: 0;
+	transform: translateY(16px);
+	transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.sk-rx-reveal.is-in,
+.sk-rx-reveal.is-visible {
+	opacity: 1;
+	transform: none;
+}
+
+/* Cards — CSS-only hover (no JS tilt / no spotlight) */
+.sk-rx-card {
+	transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.sk-rx-card:hover {
+	transform: translateY(-3px);
+	box-shadow: 0 12px 28px rgba(50, 50, 93, 0.1);
+}
+
+/* Buttons — plain hover, no magnetic / ripple */
+.sk-rx-btn:hover {
+	filter: brightness(1.05);
+}
+
+/* Nav underline — pure CSS */
+.main_nav_item a {
+	position: relative;
+}
+
+.main_nav_item a::after {
+	content: "";
+	position: absolute;
+	left: 50%;
+	bottom: -4px;
+	width: 0;
+	height: 2px;
+	background: #635bff;
+	transform: translateX(-50%);
+	transition: width 0.2s ease;
+}
+
+.main_nav_item a:hover::after,
+.main_nav_item.active a::after {
+	width: 60%;
+}
+
+/* Header after scroll — keep liquid glass (theme owns full style) */
+.header.sk-rx-scrolled .header_content {
+	background: rgba(255, 255, 255, 0.55) !important;
+	box-shadow:
+		inset 0 1px 0 rgba(255, 255, 255, 0.8),
+		0 12px 36px rgba(10, 37, 64, 0.1) !important;
+}
+
+/* Light glass hover lift (no heavy effects) */
+.sk-rx-card:hover {
+	background: rgba(255, 255, 255, 0.7) !important;
+}
+
+/* Back to top — tiny, no animation loops */
+.sk-rx-top {
+	position: fixed;
+	right: 20px;
+	bottom: 96px;
+	width: 40px;
+	height: 40px;
+	border: 0;
+	border-radius: 50%;
+	cursor: pointer;
+	z-index: 99990;
+	background: #fff;
+	color: #0a2540;
+	box-shadow: 0 4px 14px rgba(50, 50, 93, 0.12);
+	opacity: 0;
+	visibility: hidden;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 16px;
+	line-height: 1;
+	transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+.sk-rx-top.is-show {
+	opacity: 1;
+	visibility: visible;
+}
+
+.sk-rx-top:hover {
+	background: #635bff;
+	color: #fff;
+}
+
+/* Form focus — CSS only */
+.input_field:focus,
+.newsletter_email:focus,
+.text_field:focus,
+textarea:focus {
+	box-shadow: 0 0 0 3px rgba(99, 91, 255, 0.15) !important;
+}
+
+/* Footer links */
+.footer_list_item a {
+	transition: color 0.15s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.sk-rx-reveal {
+		opacity: 1 !important;
+		transform: none !important;
+		transition: none !important;
+	}
+	.sk-rx-card,
+	.sk-rx-card:hover {
+		transform: none !important;
+		transition: none !important;
+	}
+	.sk-scroll-progress,
+	.sk-rx-top {
+		display: none !important;
+	}
+	html {
+		scroll-behavior: auto;
+	}
+}
+
+@media (hover: none) {
+	.sk-rx-card:hover {
+		transform: none;
+	}
+}

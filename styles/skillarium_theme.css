@@ -1,0 +1,1275 @@
+/**
+ * Skillarium global theme — Stripe.com visual language
+ * Depends on skillarium_palette.css tokens.
+ *
+ * Design goals (from stripe.com/in analysis):
+ *  1. White-first canvas with #f6f9fc section bands
+ *  2. Navy (#0a2540) headlines, slate body text
+ *  3. Purple (#635bff) pill CTAs and accents
+ *  4. Soft elevated white cards, thin cool borders
+ *  5. Clean translucent white header (not heavy chrome)
+ *  6. Navy footer + selective dark bands only
+ */
+
+/* ---------- Base canvas ---------- */
+html {
+	background: var(--sk-canvas);
+}
+
+body {
+	background: var(--sk-canvas) !important;
+	color: var(--sk-slate) !important;
+	/* slightly larger + a touch heavier than template 14/400 */
+	font-size: 15px !important;
+	font-weight: 500 !important;
+	line-height: 1.65;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+	text-rendering: optimizeLegibility;
+	font-feature-settings: "kern" 1, "liga" 1;
+}
+
+.super_container {
+	background: var(--sk-canvas);
+}
+
+/* ---------- Typography ---------- */
+.section_title h1,
+.elements_title,
+.become_title h1,
+.contact_title,
+.about_title,
+.news_post_title a,
+.card-title a,
+.course-hero-text h2,
+.course-mini h4,
+.course-slide-card h4,
+.service_item h3,
+.icon_box h3,
+.about-block h2,
+.about-block h3,
+.about-block h4,
+.sidebar_section_title h3 {
+	color: var(--sk-navy) !important;
+	letter-spacing: var(--sk-tracking-tight);
+}
+
+/* Home hero — Stripe white canvas: navy headlines (not white-on-dark) */
+/* Home hero text on video — white + gradient accent */
+.home .hero_slide_content h1 {
+	color: #ffffff !important;
+	text-shadow: 0 4px 28px rgba(0, 0, 0, 0.45) !important;
+	-webkit-text-fill-color: #ffffff !important;
+}
+
+.home .hero_slide_content h1 span {
+	/* gradient accent words still pop on video */
+	background: linear-gradient(120deg, #a5a0ff 0%, #7a73ff 45%, #00d4ff 100%) !important;
+	background-color: transparent !important;
+	border-radius: 0 !important;
+	padding-left: 0 !important;
+	padding-right: 0 !important;
+	margin-left: 0 !important;
+	margin-right: 0 !important;
+	-webkit-background-clip: text !important;
+	background-clip: text !important;
+	-webkit-text-fill-color: transparent !important;
+	color: transparent !important;
+	text-shadow: none !important;
+	filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.35));
+}
+
+/* Hide template photo slides — pure Stripe white + wave instead */
+.home .hero_slide_background {
+	background-image: none !important;
+	background: transparent !important;
+	opacity: 0 !important;
+	visibility: hidden !important;
+}
+.home {
+	background: #ffffff !important;
+}
+.home .hero_slider_container,
+.home .hero_slide,
+.home .hero_slide_container {
+	background: transparent !important;
+}
+
+/* Inner-page banners + dark bands keep white type */
+.home_content h1,
+.hero_box_title,
+.hero_box_link,
+.register_title,
+.register_text,
+.testimonials .section_title h1,
+.testimonials_text,
+.testimonial_name,
+.testimonial_title,
+.footer .section_title h1,
+.footer_column_title,
+.footer_list_item a,
+.footer_about_text,
+.footer_contact_item,
+.footer_copyright,
+.footer .logo span,
+.milestone_text {
+	color: var(--sk-white) !important;
+}
+
+.register_title span {
+	color: var(--sk-purple-soft) !important;
+	background: transparent !important;
+}
+
+p,
+.card-text,
+.footer_about_text,
+.become_text,
+.news_post_text,
+.comment_text,
+.event_content p,
+.service_item p,
+.icon_box p,
+.course-mini p,
+.course-slide-card p,
+.course-hero-text p {
+	color: var(--sk-slate) !important;
+	line-height: 1.65;
+}
+
+a {
+	color: var(--sk-purple);
+	transition: color 0.2s var(--sk-ease);
+}
+a:hover {
+	color: var(--sk-purple-hover);
+}
+
+/* ---------- Header — liquid glass nav ---------- */
+.header {
+	background: transparent !important;
+	box-shadow: none !important;
+	border-radius: 0;
+	overflow: visible;
+	isolation: isolate;
+	/* float slightly so glass reads over page content */
+	padding: 0 10px;
+}
+
+.header_content {
+	background: rgba(255, 255, 255, 0.42) !important;
+	-webkit-backdrop-filter: saturate(180%) blur(18px);
+	backdrop-filter: saturate(180%) blur(18px);
+	border: 1px solid rgba(255, 255, 255, 0.55);
+	border-right: 0;
+	border-radius: 20px 0 0 20px;
+	box-shadow:
+		inset 0 1px 0 rgba(255, 255, 255, 0.75),
+		inset 0 -1px 0 rgba(255, 255, 255, 0.12),
+		0 10px 36px rgba(10, 37, 64, 0.1);
+	/* keep logo inside rounded glass — no floating white plate */
+	overflow: hidden;
+}
+
+.header_content::before {
+	display: none !important;
+}
+
+.header.scrolled {
+	top: 12px;
+}
+
+.header.scrolled .header_content,
+.header.sk-rx-scrolled .header_content {
+	background: rgba(255, 255, 255, 0.55) !important;
+	box-shadow:
+		inset 0 1px 0 rgba(255, 255, 255, 0.8),
+		0 14px 40px rgba(10, 37, 64, 0.12);
+}
+
+.logo span,
+.main_nav_item a {
+	color: var(--sk-navy) !important;
+	font-weight: 500;
+	letter-spacing: -0.01em;
+}
+
+.main_nav_item a:hover,
+.main_nav_item.active a {
+	color: var(--sk-purple) !important;
+}
+
+/* Phone strip — translucent purple glass */
+.header_side {
+	background: rgba(99, 91, 255, 0.72) !important;
+	-webkit-backdrop-filter: saturate(180%) blur(18px);
+	backdrop-filter: saturate(180%) blur(18px);
+	border: 1px solid rgba(255, 255, 255, 0.35);
+	border-left: 1px solid rgba(255, 255, 255, 0.28);
+	border-radius: 0 20px 20px 0;
+	box-shadow:
+		inset 0 1px 0 rgba(255, 255, 255, 0.35),
+		0 10px 36px rgba(99, 91, 255, 0.22);
+}
+
+.header_side span {
+	color: #fff !important;
+	text-shadow: 0 1px 6px rgba(10, 37, 64, 0.2);
+	font-weight: 600;
+	letter-spacing: 0.01em;
+}
+
+.hamburger_container i {
+	color: var(--sk-navy) !important;
+}
+
+@media (max-width: 991px) {
+	.header {
+		padding: 0 8px;
+	}
+	.header_content {
+		border-radius: 16px;
+		border-right: 1px solid rgba(255, 255, 255, 0.55);
+		background: rgba(255, 255, 255, 0.55) !important;
+	}
+	.header_side {
+		border-radius: 0 0 16px 16px;
+	}
+}
+
+/* Mobile menu */
+.menu_container {
+	background: var(--sk-navy) !important;
+}
+.menu_item a,
+.menu_copyright {
+	color: rgba(255, 255, 255, 0.88) !important;
+}
+.menu_item a:hover {
+	color: var(--sk-purple-hover) !important;
+}
+
+/* ---------- Buttons — Stripe rounded purple CTAs (#635bff / ~#533afd) ---------- */
+.button a,
+.button_1,
+.button_color_1,
+.button_color_1 a,
+.register_button a,
+.search_submit_button,
+.newsletter_submit_btn,
+.contact_send_btn,
+.comment_send_btn {
+	background: var(--sk-purple) !important;
+	border-color: var(--sk-purple) !important;
+	color: #fff !important;
+	border-radius: 6px !important; /* Stripe uses soft rect, not full pill */
+	font-weight: 600 !important;
+	letter-spacing: -0.01em;
+	box-shadow: none;
+	transition:
+		background 0.2s var(--sk-ease),
+		box-shadow 0.2s var(--sk-ease),
+		transform 0.2s var(--sk-ease),
+		border-color 0.2s var(--sk-ease) !important;
+}
+
+.button a:hover,
+.button_1:hover,
+.button_color_1:hover,
+.button_color_1 a:hover,
+.register_button a:hover,
+.search_submit_button:hover,
+.newsletter_submit_btn:hover,
+.contact_send_btn:hover,
+.comment_send_btn:hover {
+	background: var(--sk-purple-hover) !important;
+	border-color: var(--sk-purple-hover) !important;
+	color: #fff !important;
+	box-shadow: 0 4px 14px rgba(99, 91, 255, 0.28);
+	transform: translateY(-1px);
+}
+
+.button_color_2,
+.button_color_2 a {
+	background: var(--sk-navy) !important;
+	border-color: var(--sk-navy) !important;
+	color: #fff !important;
+	border-radius: 6px !important;
+	font-weight: 600 !important;
+	box-shadow: none;
+}
+
+.button_color_2 a:hover {
+	background: #13365c !important;
+	border-color: #13365c !important;
+}
+
+/* Ghost / outline buttons — Stripe "Sign in" style */
+.button_line_1 a,
+.button_line_2 a {
+	background: #fff !important;
+	border: 1px solid var(--sk-border-strong) !important;
+	color: var(--sk-navy) !important;
+	border-radius: 6px !important;
+	font-weight: 600 !important;
+	box-shadow: none !important;
+}
+
+.button_line_1 a:hover,
+.button_line_2 a:hover {
+	background: var(--sk-surface) !important;
+	border-color: var(--sk-purple) !important;
+	color: var(--sk-purple) !important;
+}
+
+/* ---------- Cards — liquid glass (curved, translucent) ---------- */
+.card,
+.course-slide-card,
+.course-mini,
+.about-card,
+.about-tab-card,
+.about-choose-item,
+.news_post,
+.sidebar,
+.contact_form,
+.about {
+	background: rgba(255, 255, 255, 0.52) !important;
+	-webkit-backdrop-filter: saturate(160%) blur(16px);
+	backdrop-filter: saturate(160%) blur(16px);
+	border: 1px solid rgba(255, 255, 255, 0.65) !important;
+	border-radius: 22px !important;
+	box-shadow:
+		inset 0 1px 0 rgba(255, 255, 255, 0.8),
+		0 12px 32px rgba(10, 37, 64, 0.08) !important;
+	overflow: hidden;
+	transition:
+		box-shadow 0.25s var(--sk-ease),
+		transform 0.25s var(--sk-ease),
+		border-color 0.25s var(--sk-ease),
+		background 0.25s var(--sk-ease);
+}
+
+.card:hover,
+.course-slide-card:hover,
+.course-mini:hover,
+.news_post:hover {
+	background: rgba(255, 255, 255, 0.68) !important;
+	box-shadow:
+		inset 0 1px 0 rgba(255, 255, 255, 0.9),
+		0 20px 48px rgba(10, 37, 64, 0.12) !important;
+	border-color: rgba(99, 91, 255, 0.22) !important;
+}
+
+/* Bottom strip on project/course cards — soft glass, not solid grey/blue */
+.price_box {
+	background: rgba(246, 249, 252, 0.55) !important;
+	-webkit-backdrop-filter: blur(10px);
+	backdrop-filter: blur(10px);
+	border-top: 1px solid rgba(255, 255, 255, 0.5) !important;
+}
+
+.card-title a,
+.news_post_title a,
+.latest_post_title a {
+	color: var(--sk-navy) !important;
+}
+
+.card-title a:hover,
+.news_post_title a:hover {
+	color: var(--sk-purple) !important;
+}
+
+.course-slide-card a.more,
+.event_name a,
+.about-kicker,
+.about-tagline {
+	color: var(--sk-purple) !important;
+	font-weight: 600;
+}
+
+/* Keep text inside template boxes */
+.card-body {
+	overflow: hidden;
+}
+.card-title {
+	min-height: 28px;
+}
+.card-title a {
+	display: block;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.card-text {
+	min-height: 42px;
+	max-height: 42px;
+	overflow: hidden;
+	display: -webkit-box;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+	line-height: 1.4;
+}
+.hero_box_title {
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	max-width: 180px;
+}
+.register_content,
+.search_content {
+	max-width: 100%;
+	box-sizing: border-box;
+	padding-left: 20px;
+	padding-right: 20px;
+}
+.register_text {
+	overflow: hidden;
+	max-height: 7.5em;
+}
+.service_item h3 {
+	font-size: 18px !important;
+	line-height: 1.3;
+	min-height: 46px;
+}
+.service_item p {
+	overflow: hidden;
+	display: -webkit-box;
+	-webkit-line-clamp: 4;
+	-webkit-box-orient: vertical;
+}
+
+/* ---------- Section bands (Stripe alternating white / surface) ---------- */
+.page_section,
+.popular,
+.services,
+.events,
+.teachers,
+.news,
+.contact,
+.elements,
+.about-block,
+.sk-page-hero-anim {
+	background: var(--sk-surface) !important;
+}
+
+.become {
+	background: var(--sk-white) !important;
+}
+
+/* ---------- Price / date chips ---------- */
+.course_price,
+.price_box .course_price,
+.course_price span,
+div.course_price span,
+a.course_price,
+a.course_price span {
+	background: var(--sk-purple) !important;
+	color: #fff !important;
+	border-radius: var(--sk-radius-pill) !important;
+	font-weight: 600 !important;
+	text-decoration: none !important;
+}
+a.course_price {
+	cursor: pointer;
+	transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+a.course_price:hover {
+	background: var(--sk-purple-hover) !important;
+	color: #fff !important;
+	transform: scale(1.04);
+	box-shadow: 0 6px 16px rgba(99, 91, 255, 0.35);
+}
+
+.event_date,
+.news_post_date,
+.news_post_date_container .news_post_date {
+	background: var(--sk-purple) !important;
+	color: #fff !important;
+	border-radius: var(--sk-radius) !important;
+}
+.event_day,
+.event_month,
+.news_post_date div {
+	color: #fff !important;
+}
+
+.card_plus,
+.card_plus a {
+	background: var(--sk-purple) !important;
+	color: #fff !important;
+	border-radius: 50% !important;
+}
+
+/* Section title accent bar */
+.section_title h1::after,
+.elements_title::after {
+	background: var(--sk-purple) !important;
+}
+
+/* ---------- Hero feature boxes — navy liquid glass ---------- */
+.hero_box {
+	background: rgba(10, 37, 64, 0.72) !important;
+	-webkit-backdrop-filter: saturate(160%) blur(14px);
+	backdrop-filter: saturate(160%) blur(14px);
+	border: 1px solid rgba(255, 255, 255, 0.18);
+	border-radius: 18px !important;
+	box-shadow:
+		inset 0 1px 0 rgba(255, 255, 255, 0.15),
+		0 12px 32px rgba(10, 37, 64, 0.22) !important;
+	transition: background 0.25s var(--sk-ease), box-shadow 0.25s var(--sk-ease) !important;
+}
+.hero_box:hover,
+.hero_box.is-hot {
+	background: rgba(99, 91, 255, 0.78) !important;
+	border-color: rgba(255, 255, 255, 0.28);
+}
+.hero_box_title,
+.hero_box_link {
+	color: #ffffff !important;
+}
+.hero_box_link:hover {
+	color: #ffffff !important;
+}
+
+/* ---------- Dark bands (selective, like Stripe navy sections) ---------- */
+.register_section {
+	background: var(--sk-navy) !important;
+}
+.register_title,
+.register_text {
+	color: rgba(255, 255, 255, 0.92) !important;
+}
+.register_title span {
+	color: var(--sk-purple-soft) !important;
+	background: transparent !important;
+}
+
+.search_section .search_title {
+	color: var(--sk-navy) !important;
+	text-shadow: none;
+}
+
+.input_field,
+.newsletter_email,
+.text_field {
+	border: 1px solid var(--sk-border) !important;
+	border-radius: var(--sk-radius) !important;
+	color: var(--sk-navy) !important;
+	background: #fff !important;
+	transition: border-color 0.2s var(--sk-ease), box-shadow 0.2s var(--sk-ease);
+}
+.input_field:focus,
+.newsletter_email:focus,
+.text_field:focus {
+	border-color: var(--sk-purple) !important;
+	outline: none !important;
+	box-shadow: 0 0 0 3px var(--sk-purple-tint-2) !important;
+}
+
+/* Testimonials — deep navy band */
+.testimonials {
+	background: var(--sk-navy) !important;
+}
+.testimonials .section_title h1,
+.testimonials_text,
+.testimonial_name,
+.testimonial_title {
+	color: #fff !important;
+}
+
+.milestone_text {
+	color: rgba(255, 255, 255, 0.9) !important;
+}
+.milestone_counter {
+	color: var(--sk-purple-soft) !important;
+}
+
+/* ---------- Hero video backgrounds (all pages) ---------- */
+.sk-hero-video {
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	overflow: hidden;
+	pointer-events: none;
+}
+.sk-hero-video-el {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	object-position: center center;
+	/* soft scale avoids edge flicker */
+	transform: scale(1.04);
+}
+.sk-hero-video-scrim {
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	background:
+		linear-gradient(
+			180deg,
+			rgba(7, 18, 36, 0.45) 0%,
+			rgba(7, 18, 36, 0.35) 45%,
+			rgba(7, 18, 36, 0.62) 100%
+		),
+		linear-gradient(
+			90deg,
+			rgba(7, 18, 36, 0.5) 0%,
+			rgba(7, 18, 36, 0.2) 55%,
+			rgba(7, 18, 36, 0.35) 100%
+		);
+}
+
+/* Home full-bleed video hero */
+.home {
+	position: relative;
+	overflow: hidden;
+	background: #0a2540 !important;
+}
+.home > .sk-hero-video {
+	z-index: 0;
+}
+.home .sk-stripe-bg {
+	display: none !important; /* video replaces gradient mesh */
+}
+.home .sk-lottie-hero {
+	display: none !important; /* keep focus on video */
+}
+.home .hero_slider_container,
+.home .home_content {
+	position: relative;
+	z-index: 2;
+}
+
+/* Inner-page video banners */
+.home.sk-inner-hero {
+	position: relative;
+	overflow: hidden;
+	background: #0a2540 !important;
+}
+.home.sk-inner-hero .sk-hero-video {
+	z-index: 0;
+}
+.home.sk-inner-hero .sk-stripe-bg {
+	display: none !important;
+}
+.home.sk-inner-hero .sk-lottie-hero,
+.home.sk-inner-hero .sk-inner-lottie {
+	display: none !important;
+}
+.home.sk-inner-hero .home_content {
+	z-index: 3;
+	position: absolute;
+}
+/* hide old photo layers if any leftover markup */
+.home.sk-inner-hero .home_background_container,
+.home.sk-inner-hero .home_background {
+	display: none !important;
+}
+
+/* Title pill stays readable on video */
+.home.sk-inner-hero .home_content h1 {
+	box-shadow:
+		inset 0 1px 0 rgba(255, 255, 255, 0.45),
+		0 14px 36px rgba(0, 0, 0, 0.35) !important;
+}
+
+/* Respect reduced motion: pause video via CSS can't pause, JS handles; hide motion blur */
+@media (prefers-reduced-motion: reduce) {
+	.sk-hero-video-el {
+		display: none;
+	}
+	.sk-hero-video {
+		background: linear-gradient(145deg, #0a2540, #1b1464);
+	}
+}
+
+/* Inner-page home banners — kill solid template blue bar */
+.home_content {
+	background: transparent !important;
+	background-color: transparent !important;
+	padding: 0 !important;
+	box-shadow: none !important;
+	border: 0 !important;
+}
+.home_content h1 {
+	color: #fff !important;
+	text-shadow: 0 4px 18px rgba(10, 37, 64, 0.25);
+	letter-spacing: var(--sk-tracking-head);
+}
+/* no dark photo filter needed on animated banners */
+.home.sk-inner-hero .home_background {
+	filter: none;
+}
+.home_background {
+	filter: brightness(0.5) saturate(1.05);
+}
+
+/* ---------- Footer — Stripe navy ---------- */
+.footer {
+	background: var(--sk-navy) !important;
+}
+.footer .section_title h1,
+.footer_column_title,
+.footer_list_item a,
+.footer_contact_item,
+.footer_about_text,
+.footer_copyright,
+.footer_copyright span,
+.footer_copyright a {
+	color: rgba(255, 255, 255, 0.78) !important;
+}
+.footer_list_item a:hover,
+.footer_copyright a:hover,
+.footer_contact_item a:hover {
+	color: var(--sk-purple-soft) !important;
+}
+.newsletter_submit_btn {
+	background: var(--sk-purple) !important;
+	border-radius: var(--sk-radius-pill) !important;
+}
+.footer .logo span {
+	color: #fff !important;
+}
+.newsletter {
+	border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* ---------- Accordion / progress ---------- */
+.accordion {
+	color: var(--sk-navy) !important;
+	border-color: var(--sk-border) !important;
+	border-radius: var(--sk-radius) !important;
+}
+.accordion_panel p {
+	color: var(--sk-slate) !important;
+}
+.progress_bar_container .pb_item h4 {
+	color: var(--sk-navy) !important;
+}
+.skill_bars svg path:last-child {
+	stroke: var(--sk-purple) !important;
+}
+
+/* ---------- Tags / chips ---------- */
+/* Blog tags — solid theme blue + white text (was purple-on-purple / empty boxes) */
+.tag,
+.tags .tag {
+	background: var(--sk-purple) !important;
+	border-radius: 8px !important;
+	height: auto !important;
+	min-height: 40px;
+	overflow: hidden;
+}
+.tag a,
+.tags .tag a {
+	display: block !important;
+	background: transparent !important;
+	color: #ffffff !important;
+	border: 0 !important;
+	border-radius: 8px !important;
+	font-weight: 700 !important;
+	font-size: 14px !important;
+	line-height: 40px !important;
+	padding: 0 18px !important;
+	text-decoration: none !important;
+	white-space: nowrap;
+}
+.tag a:hover,
+.tags .tag a:hover {
+	background: var(--sk-purple-hover) !important;
+	color: #ffffff !important;
+}
+
+/* ---------- Course switcher ---------- */
+.course-switcher label {
+	color: var(--sk-navy) !important;
+}
+.course-switcher select {
+	border: 1px solid var(--sk-border) !important;
+	border-radius: var(--sk-radius) !important;
+	color: var(--sk-navy) !important;
+	background: #fff !important;
+	box-shadow: 0 1px 2px rgba(50, 50, 93, 0.04);
+}
+.course-switcher select:focus {
+	border-color: var(--sk-purple) !important;
+	box-shadow: 0 0 0 3px var(--sk-purple-tint-2) !important;
+}
+
+/* ---------- Carousel ---------- */
+.owl-dot.active span,
+.owl-theme .owl-dots .owl-dot.active span {
+	background: var(--sk-purple) !important;
+}
+
+/* Home hero nav chips on white canvas */
+.home .hero_slider_nav {
+	background: #fff !important;
+	border: 1px solid var(--sk-border) !important;
+	box-shadow: 0 4px 14px rgba(50, 50, 93, 0.08);
+}
+.home .hero_slider_nav span {
+	color: var(--sk-navy) !important;
+}
+.home .hero_slider_nav:hover,
+.home .hero_slider_nav:hover span {
+	background: var(--sk-purple) !important;
+	border-color: var(--sk-purple) !important;
+	color: #fff !important;
+}
+
+.hero_slider_nav:hover,
+.hero_slider_nav:hover span {
+	background: var(--sk-purple) !important;
+	color: #fff !important;
+}
+
+/* Ensure home hero type size feels Stripe-large + fully opaque */
+.home .hero_slider_container {
+	z-index: 2;
+	position: relative;
+}
+.home .hero_slide_content {
+	opacity: 1 !important;
+	transform: none !important;
+	z-index: 4;
+}
+.home .hero_slide_content h1,
+.home .owl-item.active .hero_slide_content h1,
+.home .owl-item.active .hero_slide_content h1.animated,
+.home .hero_slide_content h1.animated {
+	font-weight: 700 !important;
+	letter-spacing: -0.03em !important;
+	line-height: 1.18 !important;
+	opacity: 1 !important;
+	color: #ffffff !important;
+	-webkit-text-fill-color: #ffffff !important;
+	text-shadow: 0 4px 28px rgba(0, 0, 0, 0.45) !important;
+	visibility: visible !important;
+	animation: none !important; /* avoid fade leaving mid-opacity */
+}
+.home .hero_slide_content h1 span,
+.home .owl-item.active .hero_slide_content h1 span {
+	opacity: 1 !important;
+	visibility: visible !important;
+	-webkit-text-fill-color: transparent !important;
+}
+
+/* ---------- Price box (glass footer strip on cards) ---------- */
+.price_box {
+	background: rgba(246, 249, 252, 0.5) !important;
+	-webkit-backdrop-filter: blur(10px);
+	backdrop-filter: blur(10px);
+	border-top: 1px solid rgba(255, 255, 255, 0.55) !important;
+}
+.course_author_name,
+.course_author_name span {
+	color: var(--sk-slate) !important;
+}
+
+/* ---------- Icon / service boxes ---------- */
+.icon_box h3,
+.service_item h3 {
+	color: var(--sk-navy) !important;
+}
+
+/* ---------- Blog sidebar ---------- */
+.sidebar {
+	padding: 18px 20px !important;
+	overflow: visible !important;
+}
+.sidebar_section_title h3 {
+	padding-left: 2px;
+	overflow: visible !important;
+}
+.sidebar_list_item a {
+	color: var(--sk-slate) !important;
+}
+.sidebar_list_item a:hover {
+	color: var(--sk-purple) !important;
+}
+.news_post_button a {
+	display: inline-block;
+	font-weight: 700 !important;
+}
+.news_page_nav ul li a {
+	font-weight: 700 !important;
+}
+
+/* ---------- Lottie cards ---------- */
+.sk-lottie-card {
+	background:
+		radial-gradient(circle at 28% 18%, rgba(99, 91, 255, 0.1), transparent 55%),
+		radial-gradient(circle at 82% 78%, rgba(0, 212, 255, 0.08), transparent 50%),
+		linear-gradient(165deg, #ffffff 0%, #f6f9fc 100%) !important;
+	border-bottom: 1px solid var(--sk-border);
+}
+
+/* ---------- Contact / map ---------- */
+.contact_info_item {
+	color: var(--sk-slate) !important;
+}
+.contact .about_text {
+	color: var(--sk-slate) !important;
+}
+.contact_info_item a {
+	color: var(--sk-navy) !important;
+}
+.contact_info_item a:hover {
+	color: var(--sk-purple) !important;
+}
+#google_map,
+.map_container {
+	border-radius: var(--sk-radius-md);
+	overflow: hidden;
+	box-shadow:
+		0 13px 27px -5px rgba(50, 50, 93, 0.12),
+		0 8px 16px -8px rgba(0, 0, 0, 0.08);
+	border: 1px solid var(--sk-border);
+}
+
+/* ---------- Nav hover accents ---------- */
+.main_nav_item a:hover,
+.menu_item a:hover,
+.footer_list_item a:hover {
+	color: var(--sk-purple-hover) !important;
+}
+
+.hero_box_link:hover,
+.event_name a:hover,
+.course-slide-card a.more:hover {
+	color: var(--sk-purple-hover) !important;
+}
+
+/* ---------- Scrollbar (subtle Stripe) ---------- */
+::-webkit-scrollbar {
+	width: 10px;
+	height: 10px;
+}
+::-webkit-scrollbar-track {
+	background: var(--sk-surface);
+}
+::-webkit-scrollbar-thumb {
+	background: #c1c9d2;
+	border-radius: 8px;
+	border: 2px solid var(--sk-surface);
+}
+::-webkit-scrollbar-thumb:hover {
+	background: var(--sk-purple);
+}
+
+/* ---------- Selection ---------- */
+::selection {
+	background: rgba(99, 91, 255, 0.22);
+	color: var(--sk-navy);
+}
+
+/* ---------- Focus rings (accessible, Stripe-like) ---------- */
+:focus-visible {
+	outline: 2px solid var(--sk-purple);
+	outline-offset: 2px;
+}
+
+/* ---------- Soft section title sizing (Stripe large heads feel) ---------- */
+.section_title h1 {
+	font-weight: 700 !important;
+}
+
+/* ---------- Dropdown menus clean white ---------- */
+.dropdown-menu {
+	background: #fff !important;
+	border: 1px solid var(--sk-border) !important;
+	border-radius: var(--sk-radius) !important;
+	box-shadow:
+		0 13px 27px -5px rgba(50, 50, 93, 0.12),
+		0 8px 16px -8px rgba(0, 0, 0, 0.08) !important;
+	padding: 8px !important;
+}
+.dropdown-item {
+	color: var(--sk-navy) !important;
+	border-radius: 6px;
+	font-weight: 500;
+}
+.dropdown-item:hover,
+.dropdown-item:focus {
+	background: var(--sk-purple-tint) !important;
+	color: var(--sk-purple) !important;
+}
+
+/* ---------- Breadcrumb / misc template text ---------- */
+.breadcrumbs ul li,
+.breadcrumbs ul li a {
+	color: rgba(255, 255, 255, 0.85) !important;
+}
+.breadcrumbs ul li a:hover {
+	color: var(--sk-purple-soft) !important;
+}
+
+/* ---------- Extra liquid-glass surfaces ---------- */
+.sk-lottie-round,
+.sk-lottie-card {
+	border-radius: 20px !important;
+	background:
+		radial-gradient(circle at 30% 20%, rgba(99, 91, 255, 0.1), transparent 55%),
+		rgba(255, 255, 255, 0.45) !important;
+	-webkit-backdrop-filter: blur(12px);
+	backdrop-filter: blur(12px);
+	border: 1px solid rgba(255, 255, 255, 0.55) !important;
+}
+
+/* Inner-page title — theme blue liquid glass around the word only (no solid box) */
+.home_content h1 {
+	display: inline-block !important;
+	background: rgba(99, 91, 255, 0.38) !important;
+	-webkit-backdrop-filter: saturate(180%) blur(18px);
+	backdrop-filter: saturate(180%) blur(18px);
+	border: 1px solid rgba(255, 255, 255, 0.45) !important;
+	border-radius: 999px !important; /* soft pill glass */
+	padding: 16px 36px !important;
+	margin: 0 !important;
+	box-shadow:
+		inset 0 1px 0 rgba(255, 255, 255, 0.45),
+		inset 0 -1px 0 rgba(99, 91, 255, 0.15),
+		0 14px 36px rgba(99, 91, 255, 0.22) !important;
+	color: #fff !important;
+	line-height: 1.15 !important;
+	white-space: nowrap;
+}
+
+/* Soft glass on about jump nav */
+.about-jump {
+	background: rgba(255, 255, 255, 0.5) !important;
+	-webkit-backdrop-filter: saturate(160%) blur(14px) !important;
+	backdrop-filter: saturate(160%) blur(14px) !important;
+	border: 1px solid rgba(255, 255, 255, 0.65) !important;
+	border-radius: 999px !important;
+	box-shadow:
+		inset 0 1px 0 rgba(255, 255, 255, 0.75),
+		0 10px 28px rgba(10, 37, 64, 0.08) !important;
+}
+
+/* Dropdown glass */
+.dropdown-menu {
+	background: rgba(255, 255, 255, 0.72) !important;
+	-webkit-backdrop-filter: blur(16px);
+	backdrop-filter: blur(16px);
+	border: 1px solid rgba(255, 255, 255, 0.65) !important;
+	border-radius: 14px !important;
+}
+
+/* ---------- Typography scale (slightly bigger + thicker) ---------- */
+p,
+.card-text,
+.become_text,
+.news_post_text,
+.comment_text,
+.service_item p,
+.icon_box p,
+.course-mini p,
+.course-slide-card p,
+.course-hero-text p,
+.footer_about_text,
+.about-section p {
+	font-size: 15.5px !important;
+	font-weight: 500 !important;
+	line-height: 1.7 !important;
+}
+
+.main_nav_item a {
+	font-size: 15px !important;
+	font-weight: 700 !important;
+	letter-spacing: 0.01em;
+}
+
+.menu_item a {
+	font-size: 18px !important;
+	font-weight: 600 !important;
+}
+
+.section_title h1,
+.elements_title,
+.become_title h1,
+.contact_title,
+.about_title {
+	font-weight: 800 !important;
+	font-size: clamp(28px, 3.2vw, 38px) !important;
+}
+
+.card-title a,
+.news_post_title a,
+.course-slide-card h4,
+.course-mini h4,
+.service_item h3,
+.icon_box h3 {
+	font-weight: 700 !important;
+	font-size: 20px !important;
+}
+
+.card-text,
+.course-slide-card p,
+.course-mini p {
+	font-size: 14.5px !important;
+	font-weight: 500 !important;
+}
+
+.button a,
+.button_1,
+.button_color_1 a,
+.register_button a,
+.contact_send_btn,
+.newsletter_submit_btn,
+.comment_send_btn {
+	font-weight: 700 !important;
+	font-size: 15px !important;
+}
+
+.hero_box_title {
+	font-weight: 700 !important;
+	font-size: 20px !important;
+}
+
+.hero_box_link {
+	font-weight: 600 !important;
+	font-size: 14px !important;
+}
+
+.home_content h1 {
+	font-weight: 800 !important;
+	font-size: clamp(36px, 5vw, 52px) !important;
+}
+
+.home .hero_slide_content h1 {
+	font-weight: 800 !important;
+	font-size: clamp(40px, 5.5vw, 68px) !important;
+}
+
+.footer_column_title {
+	font-weight: 700 !important;
+	font-size: 16px !important;
+}
+
+.footer_list_item a,
+.footer_contact_item,
+.footer_copyright {
+	font-size: 14.5px !important;
+	font-weight: 500 !important;
+}
+
+.header_side span {
+	font-size: 15px !important;
+	font-weight: 700 !important;
+}
+
+.about-section h2 {
+	font-weight: 800 !important;
+	font-size: 30px !important;
+}
+
+.about-section h3 {
+	font-weight: 700 !important;
+	font-size: 20px !important;
+}
+
+.about-kicker {
+	font-weight: 800 !important;
+	font-size: 12.5px !important;
+}
+
+.course_author_name,
+.course_author_name span {
+	font-size: 13.5px !important;
+	font-weight: 600 !important;
+}
+
+/* ---------- Official Skillarium logo — seamless glass blend ---------- */
+.logo_container,
+.header .logo_container,
+.header_content .logo_container {
+	display: flex !important;
+	align-items: center;
+	justify-content: center;
+	min-width: 84px;
+	padding-left: 20px !important;
+	padding-right: 6px;
+	margin: 0;
+	background: transparent !important;
+	box-shadow: none !important;
+	border: 0 !important;
+}
+
+.logo,
+.header .logo,
+.header_content .logo {
+	display: flex !important;
+	align-items: center;
+	justify-content: center;
+	gap: 0;
+	margin: 0;
+	padding: 0 !important;
+	background: transparent !important;
+	box-shadow: none !important;
+	border: 0 !important;
+	border-radius: 0 !important;
+	overflow: visible;
+}
+
+/* Transparent PNG — flush on glass (no white JPEG plate) */
+.logo img,
+.header .logo img,
+.header_content .logo img,
+.logo_container img {
+	display: block !important;
+	height: 64px !important;
+	width: auto !important;
+	max-width: 80px !important;
+	max-height: 70% !important;
+	object-fit: contain !important;
+	object-position: center center;
+	background: transparent !important;
+	background-color: transparent !important;
+	border: 0 !important;
+	border-radius: 0 !important;
+	padding: 0 !important;
+	margin: 0 !important;
+	box-shadow: none !important;
+	outline: none !important;
+	mix-blend-mode: normal;
+	filter: none;
+}
+
+/* Wordmark is already in the logo artwork */
+.logo span {
+	display: none !important;
+}
+
+/* Footer: soft frosted chip so teal mark stays clear on navy */
+.footer .logo img,
+.footer_content .logo img,
+.footer .logo_container img {
+	height: 72px !important;
+	max-width: 96px !important;
+	mix-blend-mode: normal !important;
+	filter: none !important;
+	background: rgba(255, 255, 255, 0.95) !important;
+	border-radius: 14px !important;
+	padding: 6px 8px !important;
+	box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12) !important;
+}
+
+@media (max-width: 991px) {
+	.logo img,
+	.header .logo img,
+	.logo_container img {
+		height: 52px !important;
+		max-width: 66px !important;
+	}
+	.logo_container {
+		padding-left: 12px !important;
+		min-width: 0;
+	}
+	.main_nav_item a {
+		font-size: 14px !important;
+	}
+}
